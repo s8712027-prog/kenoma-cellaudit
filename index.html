@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenoma CellAudit — Battery Mechanism Audit</title>
+<meta name="description" content="Know which battery mechanisms your data really supports, which test to run next, and which safety margins you can certify. Interactive concept prototype.">
+<meta property="og:title" content="Kenoma CellAudit — Battery Mechanism Audit">
+<meta property="og:description" content="Interactive concept prototype: mechanism audit, cost-aware test design, set-robust thermal certificates, knee early warning.">
+<link rel="stylesheet" href="style.css?v=20261214b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="mark"><i></i></span><span>Kenoma CellAudit</span></div>
+  <nav class="links">
+    <a href="#lab" data-i18n="nav_lab"></a><a href="#fleet" data-i18n="nav_fleet"></a>
+    <a href="#network" data-i18n="nav_net"></a><a href="#evidence" data-i18n="nav_ev"></a>
+    <a href="#product" data-i18n="nav_prod"></a><a href="#contact" data-i18n="nav_contact"></a>
+  </nav>
+  <button class="lang" id="lang">中文</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow" data-i18n="hero_eyebrow"></div>
+  <h1 data-i18n="hero_h1"></h1>
+  <p class="sub" data-i18n="hero_sub"></p>
+  <div class="cta"><a class="btn primary" href="#lab" data-i18n="hero_cta1"></a><a class="btn" href="#product" data-i18n="hero_cta2"></a><a class="btn" href="#contact" data-i18n="hero_cta3"></a></div>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" data-i18n="hero_note" style="margin-top:12px"></p>
+</div></section>
+
+<section id="problem"><div class="wrap">
+  <div class="eyebrow" data-i18n="pb_eyebrow"></div>
+  <h2 data-i18n="pb_h"></h2>
+  <p class="lede" data-i18n="pb_lede"></p>
+  <div class="cards3">
+    <div class="card"><h3 data-i18n="pb1_h"></h3><p data-i18n="pb1_p"></p></div>
+    <div class="card"><h3 data-i18n="pb2_h"></h3><p data-i18n="pb2_p"></p></div>
+    <div class="card"><h3 data-i18n="pb3_h"></h3><p data-i18n="pb3_p"></p></div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <div class="eyebrow" data-i18n="lab_eyebrow"></div>
+  <h2 data-i18n="lab_h"></h2>
+  <p class="lede" data-i18n="lab_lede"></p>
+  <div class="toolbar">
+    <span class="tg"><label data-i18n="lab_cell"></label><select id="cellSel"></select></span>
+    <span class="tg"><label data-i18n="lab_noise"></label><div class="seg" id="noiseSeg"></div></span>
+    <span class="tg"><label data-i18n="lab_mode"></label><div class="seg" id="modeSeg"></div></span>
+    <span class="spacer"></span>
+    <span class="note" id="budget"></span>
+    <button class="btn" id="undoBtn" data-i18n="lab_undo"></button>
+    <button class="btn" id="resetBtn" data-i18n="lab_reset"></button>
+    <button class="btn" id="reportBtn" data-i18n="lab_report"></button>
+    <button class="btn primary" id="revealBtn" data-i18n="lab_reveal"></button>
+  </div>
+  <div class="lab">
+    <div>
+      <div class="panel"><h3><span data-i18n="bench_h"></span><span class="tag" data-i18n="bench_tag"></span></h3>
+        <p class="note" data-i18n="bench_note" style="margin:0 0 10px"></p>
+        <div class="tests" id="tests"></div></div>
+      <div class="panel"><h3><span data-i18n="pre_h"></span><span class="tag" data-i18n="pre_tag"></span></h3>
+        <p class="note" id="preFor" style="margin:0 0 8px"></p>
+        <div class="pre" id="pre"></div>
+        <ul class="notes" id="preNotes"></ul></div>
+    </div>
+    <div>
+      <div class="panel"><h3><span data-i18n="ks_h"></span><span class="tag" data-i18n="ks_tag"></span></h3>
+        <div id="verdict"></div>
+        <div class="grid2 ks">
+          <div class="lat" id="mechMap"></div>
+          <div><table class="ctab" id="ctab"></table><p class="note" data-i18n="ctab_note"></p></div>
+        </div></div>
+      <div class="panel"><h3><span data-i18n="fit_h"></span></h3>
+        <div class="tabs" id="expTabs"></div>
+        <div class="legendrow" id="fitLegend"></div>
+        <div class="chart" id="fitChart"></div>
+        <div class="legendrow" id="resLegend" style="margin-top:8px"></div>
+        <div class="chart" id="resChart"></div>
+        <p class="note" data-i18n="fit_note"></p></div>
+      <div>
+        <div class="panel"><h3><span data-i18n="pred_h"></span><span class="tag" data-i18n="pred_tag"></span></h3>
+          <div class="legendrow" id="predLegend"></div>
+          <div class="chart" id="predChart"></div>
+          <p class="note" id="predNote"></p></div>
+        <div class="panel"><h3><span data-i18n="cert_h"></span><span class="tag" data-i18n="cert_tag"></span></h3>
+          <div class="seg" id="certMode" style="margin-bottom:10px"></div>
+          <div class="cgrid" id="cgrid"></div>
+          <p class="note" id="certNote"></p></div>
+      </div>
+      <div class="panel reveal" id="revealPanel"><h3 data-i18n="rv_h"></h3><div id="revealBody"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fleet"><div class="wrap">
+  <div class="eyebrow" data-i18n="fl_eyebrow"></div>
+  <h2 data-i18n="fl_h"></h2>
+  <p class="lede" data-i18n="fl_lede"></p>
+  <div class="kpis" id="flKpis" style="margin-bottom:18px"></div>
+  <div class="chips" id="flChips"></div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="fl_cap"></h3><div class="legendrow" id="flCapLeg"></div><div class="chart" id="flCap"></div></div>
+    <div class="panel"><h3 data-i18n="fl_score"></h3><div class="legendrow" id="flScoreLeg"></div><div class="chart" id="flScore"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="fl_ch"></h3><div class="tabs" id="flChTabs"></div><div class="chart" id="flCh"></div></div>
+    <div class="panel"><h3><span data-i18n="fl_geo"></span><span class="tag" data-i18n="fl_geo_tag"></span></h3><div class="chart" id="flGeo"></div><p class="note" data-i18n="fl_geo_note"></p></div>
+  </div>
+  <p class="note" id="flNote"></p>
+</div></section>
+
+<section id="network"><div class="wrap">
+  <div class="eyebrow" data-i18n="nw_eyebrow"></div>
+  <h2 data-i18n="nw_h"></h2>
+  <p class="lede" data-i18n="nw_lede"></p>
+  <div class="toolbar" id="nwBar"></div>
+  <div class="cards3" id="nwLabs"></div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel"><h3 data-i18n="nw_merge"></h3><div id="nwMerged"></div></div>
+    <div class="panel"><h3 data-i18n="nw_pool"></h3><div id="nwPooled"></div></div>
+  </div>
+  <p class="note" id="nwStat"></p>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+  <div class="eyebrow" data-i18n="ev_eyebrow"></div>
+  <h2 data-i18n="ev_h"></h2>
+  <p class="lede" data-i18n="ev_lede"></p>
+  <div class="panel"><h3 data-i18n="ev_t1"></h3><table class="ev" id="evPolicy"></table><p class="note" data-i18n="ev_t1n"></p></div>
+  <div class="panel"><h3 data-i18n="ev_ho"></h3><p class="note" data-i18n="ev_hop"></p><table class="ev" id="evHoldout"></table><p class="note" id="evHoldoutN"></p></div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="ev_t2"></h3><table class="ev" id="evTrust"></table></div>
+    <div class="panel"><h3 data-i18n="ev_t3"></h3><table class="ev" id="evFleet"></table></div>
+  </div>
+  <div class="panel"><h3 data-i18n="ev_t4"></h3><ul class="notes" id="evLimits" style="font-size:13.5px"></ul></div>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <div class="eyebrow" data-i18n="pr_eyebrow"></div>
+  <h2 data-i18n="pr_h"></h2>
+  <p class="lede" data-i18n="pr_lede"></p>
+  <div class="offers" id="offers"></div>
+  <h3 style="margin:34px 0 0" data-i18n="pr_poc_h"></h3>
+  <div class="steps" id="pocSteps"></div>
+  <h3 style="margin:34px 0 12px" data-i18n="pr_need_h"></h3>
+  <div class="cards3" id="needCards"></div>
+  <h3 style="margin:34px 0 12px" data-i18n="pr_why_h"></h3>
+  <div class="cards3" id="whyCards"></div>
+  <h3 style="margin:34px 0 12px" data-i18n="rd_h"></h3>
+  <div class="road" id="road"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="eyebrow" data-i18n="ct_eyebrow"></div>
+  <h2 data-i18n="ct_h"></h2>
+  <p class="lede" data-i18n="ct_lede"></p>
+  <div class="cta"><a class="btn primary" id="ghIssue" target="_blank" rel="noopener" data-i18n="ct_gh"></a><a class="btn" href="https://www.linkedin.com/in/river-chen-b176b913a" target="_blank" rel="noopener" data-i18n="ct_li"></a></div>
+  <p class="note" data-i18n="ct_note"></p>
+</div></section>
+
+<footer><div class="wrap">
+  <p data-i18n="ft_1"></p>
+  <p data-i18n="ft_2"></p>
+  <p id="ver"></p>
+</div></footer>
+<script src="i18n.js?v=20261214b"></script>
+<script src="charts.js?v=20261214b"></script>
+<script src="app.js?v=20261214b"></script>
+</body>
+</html>
