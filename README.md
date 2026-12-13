@@ -18,9 +18,9 @@ CellAudit is an audit engine for battery R&D, validation and safety teams. It
 | | Engine | Comparison |
 |---|---|---|
 | Cycler time, quick mode (library assumed complete) | **20 min**, exact mechanism set on in-library cells 100% | lab habit "most comprehensive protocols first": 55 min, 80% |
-| Full audit (library check before settling) | **49 min, exact mechanism set 100%**, hidden effects included | comprehensive-first: 55 min, 83% |
-| Fresh hidden cells generated after the design was frozen (90) | full audit 49 min, **exact 96.7%**, hidden effects caught 14/15 | comprehensive-first 51 min, 84.4%; quick mode caught 5/15 hidden effects |
-| Wrong confident calls once the library check is done | **0** of 3,168 audited states; fresh cells 3 of 220 | single best-fit pick: 534 wrong in the same states; fresh cells 35 of 220 |
+| Full audit (library check before settling) | **48 min, exact mechanism set 100%**, hidden effects included | comprehensive-first: 55 min, 83% |
+| Fresh hidden cells generated after the design was frozen (144 scenarios) | full audit 48 min, **exact 94.4%**, hidden effects caught 24/24 | comprehensive-first 51 min, 78.5%; quick mode caught 11/24 hidden effects |
+| Wrong confident calls once the library check is done | **0** of 2,556 audited states; fresh cells 2 of 311 | single best-fit pick: 426 wrong in the same states; fresh cells 43 of 311 |
 | Thermal certificate over-claims | **0** of 55,728 cells | best-fit-only certificates: 61 |
 | Capacity-knee warning (30-cell fleet) | **20/20 knees**, median 420 cycles before end-of-life, 0/10 healthy cells flagged | fade-rate alarm: 410 cycles, 1/10 healthy flagged |
 | Three labs merging knowledge states only | same answer as pooling raw data in 92.5% of 3,024 combinations; true mechanism never dropped | — |
@@ -38,15 +38,11 @@ The boundaries — what the engine cannot see, and the small fixed rate at which
 
 ## Evidence level
 
-All results come from the engine running on **declared synthetic cells** (36 hidden-cell scenarios, 4,644 audited knowledge states, a 30-cell ageing fleet), checked again on 90 fresh hidden cells. The true mechanism of each cell is sealed away from the inference and used only to score. Real-cell pilots are the next step.
+All results come from the engine running on **declared synthetic cells** (36 hidden-cell scenarios, 4,644 audited knowledge states, a 30-cell ageing fleet), checked again on two batches of fresh hidden cells. The true mechanism of each cell is sealed away from the inference and used only to score. Testing on real-cell data is the next step.
 
 ## What is in this repository
 
 Only the static page and precomputed results (`data/`). **The engine is not published**; the page performs no inference — it looks up and draws results produced offline.
-
-## Contact
-
-Pilot partners and investors: open an issue in this repository, or message on LinkedIn: https://www.linkedin.com/in/river-chen-b176b913a
 
 ---
 
@@ -68,16 +64,16 @@ CellAudit 是給電池研發、驗證與安全團隊的稽核引擎：
 | | 引擎 | 對照 |
 |---|---|---|
 | 機台時間・快速模式（假設機制庫完整） | **20 分鐘**，庫內電芯說中完整機制組合 100% | 「先跑最完整協定」的實驗室習慣：55 分鐘、80% |
-| 完整稽核（定案前做機制庫檢查） | **49 分鐘、說中完整機制組合 100%**，含隱藏效應 | 先跑最完整協定：55 分鐘、83% |
-| 設計凍結後才產生的新隱藏電芯（90 個） | 完整稽核 49 分鐘、**說中 96.7%**，隱藏效應抓到 14/15 | 先跑最完整協定 51 分鐘、84.4%；快速模式只抓到 5/15 |
-| 做完機制庫檢查後的錯誤篤定結論 | 3,168 個稽核狀態中 **0** 次；新電芯 220 個狀態中 3 次 | 單一最佳擬合在同樣狀態錯 534 次；新電芯 35 次 |
+| 完整稽核（定案前做機制庫檢查） | **48 分鐘、說中完整機制組合 100%**，含隱藏效應 | 先跑最完整協定：55 分鐘、83% |
+| 設計凍結後才產生的新隱藏電芯（144 個情境） | 完整稽核 48 分鐘、**說中 94.4%**，隱藏效應抓到 24/24 | 先跑最完整協定 51 分鐘、78.5%；快速模式只抓到 11/24 |
+| 做完機制庫檢查後的錯誤篤定結論 | 2,556 個稽核狀態中 **0** 次；新電芯 311 個狀態中 2 次 | 單一最佳擬合在同樣狀態錯 426 次；新電芯 43 次 |
 | 熱證書過度宣稱 | 55,728 格中 **0** 格 | 只用最佳擬合發證：61 格 |
 | 容量膝點警報（30 顆電芯車隊） | **膝點 20/20**，中位數在壽命終點前 420 個循環，健康電芯誤報 0/10 | 衰退率警報：410 個循環、誤報 1/10 |
 | 三個實驗室只合併知識狀態 | 3,024 種組合中 92.5% 和集中原始資料結論相同；真實機制從未被丟掉 | — |
 
 引擎看不到什麼、以及任何充分性檢定都有的固定小機率誤拒，都寫在網站的「證據」區。
 
-證據等級：宣告式合成電芯（36 個隱藏電芯情境、4,644 個稽核狀態、30 顆電芯老化車隊），並在 90 個新隱藏電芯上重新檢驗；真實機制在推論端封存、只用來評分。下一步是真實電芯試點。
+證據等級：宣告式合成電芯（36 個隱藏電芯情境、4,644 個稽核狀態、30 顆電芯老化車隊），並在兩批新隱藏電芯上重新檢驗；真實機制在推論端封存、只用來評分。下一步是用真實電芯資料檢驗。
 
 本儲存庫只有靜態頁面與預先算好的結果；**引擎未公開**，頁面不做任何推論。
 

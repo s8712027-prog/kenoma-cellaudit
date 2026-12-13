@@ -2,8 +2,7 @@
    The page only looks up and draws precomputed results; no inference runs in the browser. */
 (function () {
   "use strict";
-  const REPO = "s8712027-prog/kenoma-cellaudit";
-  const BUILD = "20261214b";   // bump on every release (cache busting; must match index.html)
+  const BUILD = "20261214c";   // bump on every release (cache busting; must match index.html)
   const VER = "v0.1 · 2026-12-13";
   const C1 = "#338ced", C2 = "#e76624", C3 = "#00a888", NEU = "#9aa4b2", DIM = "#6b7584";
   const SYM = { R: "R", D: "D", k: "k", tau: "τ", beta: "β" };
@@ -78,7 +77,19 @@
   }
 
   // ---------- verdict block (lab + network) ----------
-  function covered(used) { return (used || []).filter(p => G.cover.indexOf(p) >= 0); }
+  // library check at this instrument noise: ok = a covering test strong enough here was run;
+  // weak = only covering tests too weak at this noise were run; open = none
+  function okCovers() { return (G.cover_ok && G.cover_ok[S.si]) || G.cover; }
+  function covered(used) { return (used || []).filter(p => okCovers().indexOf(p) >= 0); }
+  function premise(used) {
+    const ok = covered(used), weak = (used || []).filter(p => G.cover.indexOf(p) >= 0 && ok.indexOf(p) < 0);
+    const pw = p => { const x = G.cover_pw && G.cover_pw[p] ? G.cover_pw[p][S.si] : null; return x ? x[0] + "/" + x[1] : "?"; };
+    if (ok.length) return { cls: "ok", ic: "✓", txt: T("v_prem_ok", { t: ok.join(", ") }), pre: T("pre_lib_ok", { t: ok.join(", ") }) };
+    const need = okCovers().join(" / ");
+    if (weak.length) return { cls: "open", ic: "!", txt: T("v_prem_weak", { t: weak.join(", "), r: weak.map(pw).join(", "), q: need, rq: okCovers().map(pw).join(", "), mv: G.noises[S.si] }),
+      pre: T("pre_lib_weak", { t: weak.join(", "), q: need, mv: G.noises[S.si] }) };
+    return { cls: "open", ic: "!", txt: T("v_prem_open", { t: need }), pre: T("pre_lib_open", { t: need }) };
+  }
   function verdictBlock(st, extra, used) {
     if (!st) return h("div", { class: "verdict" }, h("span", { class: "ic", text: "○" }), T("v_start"));
     let cls, ic, txt;
@@ -91,10 +102,8 @@
     if (nec.length) box.appendChild(h("div", { style: "margin-top:6px;font-size:13px;color:var(--text-secondary)" }, T("v_nec"), h("b", { style: "color:var(--text-primary)", text: nec.map(x => T(MKEY[x])).join(" · ") })));
     if (extra && st.rm && st.rm.length) box.appendChild(h("div", { style: "margin-top:4px;font-size:12.5px;color:var(--text-dim)" }, T("v_rm") + st.rm.map(cn).join(", ")));
     if (used && st.v !== "none") {
-      const cv = covered(used);
-      box.appendChild(h("div", { class: "premise " + (cv.length ? "ok" : "open") },
-        h("span", { class: "ic2", text: cv.length ? "✓" : "!" }),
-        cv.length ? T("v_prem_ok", { t: cv.join(", ") }) : T("v_prem_open", { t: G.cover.join(" / ") })));
+      const pm = premise(used);
+      box.appendChild(h("div", { class: "premise " + pm.cls }, h("span", { class: "ic2", text: pm.ic }), pm.txt));
     }
     return box;
   }
@@ -224,8 +233,8 @@
     const ul = clear($("preNotes"));
     for (const n of ["pre_n1", "pre_n2", "pre_n3"]) ul.appendChild(h("li", { text: T(n) }));
     if (!G.scope) ul.appendChild(h("li", { text: T("pre_n4") }));
-    const cv = set.filter(p => G.cover.indexOf(p) >= 0);
-    ul.appendChild(h("li", { class: cv.length ? "lib-ok" : "lib-open", text: cv.length ? T("pre_lib_ok", { t: cv.join(", ") }) : T("pre_lib_open", { t: G.cover.join(" / ") }) }));
+    const pm = premise(set);
+    ul.appendChild(h("li", { class: "lib-" + pm.cls, text: pm.pre }));
   }
 
   function renderKS() {
@@ -395,8 +404,7 @@
     const pb = st.pb;
     const npk = S.used.length < 3 && st.v !== "none" ? enginePick(pb) : null;
     const next = npk ? npk + " · " + tn(npk) + " (" + G.prot[npk].cost + " min)" : T("rp_none_next");
-    const cvr = covered(S.used);
-    const prem = st.v === "none" ? "" : (cvr.length ? T("v_prem_ok", { t: cvr.join(", ") }) : T("v_prem_open", { t: G.cover.join(" / ") }));
+    const prem = st.v === "none" ? "" : premise(S.used).txt;
     let pred = T("pred_none");
     if (st.bd) {
       let w = 0; for (let i = 0; i < st.bd.lo.length; i++) w = Math.max(w, (st.bd.hi[i] - st.bd.lo[i]) * 0.05);
@@ -528,7 +536,7 @@
     const k = K.kenoma, q = K.quick, r = K.comprehensive, fk = FL.summary.kenoma;
     const tile = (v, l, f) => h("div", { class: "kpi" }, h("div", { class: "v", text: v }), h("div", { class: "l", text: l }), h("div", { class: "f", text: f }));
     host.appendChild(tile(pct(1 - q.mean_cost / r.mean_cost), T("k_quick"), T("k_quick_f", { a: q.mean_cost.toFixed(0), b: r.mean_cost.toFixed(0), x: pct(q.exact_in), y: pct(r.exact_in) })));
-    const H = G.ho || {};
+    const H = G.ho2 || G.ho || {};
     const hk = H.kenoma || {}, hc = H.comprehensive || {};
     host.appendChild(tile(pct(k.exact), T("k_exact"), T("k_exact_f", { a: k.mean_cost.toFixed(0), b: r.mean_cost.toFixed(0), y: pct(r.exact), fx: pct(hk.exact, 1), fy: pct(hc.exact, 1) })));
     host.appendChild(tile(String(K.wc_k_covered_all), T("k_wrong"), T("k_wrong_f", { n: K.states_covered.toLocaleString(), o: K.states_covered_out.toLocaleString(), b: K.wc_b_covered_all.toLocaleString(), hw: H.wc_engine_covered, hs: H.states_covered, hb: H.wc_best_covered })));
@@ -539,20 +547,23 @@
     const K = G.kpi;
     const pol = clear($("evPolicy"));
     pol.appendChild(h("tr", {}, ...["ev_pol", "ev_cost", "ev_cin", "ev_exa", "ev_cout", "ev_cor"].map(x => h("th", { text: T(x) }))));
-    for (const p of ["kenoma", "quick", "comprehensive", "infomax", "standard", "random"]) {
+    for (const p of ["kenoma", "prev", "quick", "comprehensive", "infomax", "standard", "random"]) {
       const r = K[p];
+      if (!r) continue;
       pol.appendChild(h("tr", { class: p === "kenoma" ? "k" : "" }, h("td", { text: T("p_" + p) }), h("td", { class: "n", text: r.mean_cost.toFixed(1) }),
         h("td", { class: "n", text: pct(r.correct_in) }), h("td", { class: "n", text: pct(r.exact_in) }), h("td", { class: "n", text: pct(r.correct_out) }), h("td", { class: "n", text: pct(r.correct) })));
     }
-    const ho = clear($("evHoldout")), H = G.ho;
+    const ho = clear($("evHoldout")), H = G.ho2 || G.ho, H1 = G.ho2 ? G.ho : null;
     if (H) {
       ho.appendChild(h("tr", {}, ...["ev_pol", "ev_cost", "ev_cin", "ev_exa", "ev_cout"].map(x => h("th", { text: T(x) }))));
-      for (const p of ["kenoma", "quick", "comprehensive", "infomax", "standard"]) {
+      for (const p of ["kenoma", "prev", "quick", "comprehensive", "infomax", "standard"]) {
         const r = H[p];
+        if (!r) continue;
         ho.appendChild(h("tr", { class: p === "kenoma" ? "k" : "" }, h("td", { text: T("p_" + p) }), h("td", { class: "n", text: r.mean_cost.toFixed(1) }),
           h("td", { class: "n", text: pct(r.correct_in) }), h("td", { class: "n", text: pct(r.exact_in) }), h("td", { class: "n", text: pct(r.correct_out) })));
       }
-      $("evHoldoutN").textContent = T("ev_hon", { s: H.scenarios, st: H.states.toLocaleString(), sc: (H.states_covered || 0).toLocaleString(), wc: H.wc_engine_covered, bc: H.wc_best_covered, w: H.wrong_conf_engine, b: H.best_fit_wrong.toLocaleString(), c: H.cert_cells.toLocaleString(), o: H.cert_over_engine, ob: H.cert_over_best });
+      const n1 = H1 ? " " + T("ev_ho1", { s: H1.scenarios, x: pct(H1.kenoma.exact, 1), o: Math.round(H1.kenoma.correct_out * H1.scenarios / 6) + "/" + Math.round(H1.scenarios / 6) }) : "";
+      $("evHoldoutN").textContent = T("ev_hon", { s: H.scenarios, st: H.states.toLocaleString(), sc: (H.states_covered || 0).toLocaleString(), wc: H.wc_engine_covered, bc: H.wc_best_covered, w: H.wrong_conf_engine, b: H.best_fit_wrong.toLocaleString(), c: H.cert_cells.toLocaleString(), o: H.cert_over_engine, ob: H.cert_over_best }) + n1;
     }
     const tr = clear($("evTrust"));
     const row = (l, v) => tr.appendChild(h("tr", {}, h("td", { text: T(l) }), h("td", { class: "n", text: v })));
@@ -584,12 +595,6 @@
   }
   function renderProduct() {
     const L = I18N[LANG];
-    const of = clear($("offers"));
-    for (const o of L.offers) of.appendChild(h("div", { class: "offer" }, h("h3", { text: o.h }), h("div", { class: "who", text: o.who }), h("ul", {}, ...o.li.map(x => h("li", { text: x }))), h("div", { class: "price", text: o.p })));
-    const ps = clear($("pocSteps"));
-    for (const s of L.poc) ps.appendChild(h("div", { class: "step" }, h("b", { text: s.b }), h("span", { text: s.s })));
-    const nc = clear($("needCards"));
-    for (const w of L.need) nc.appendChild(h("div", { class: "card" }, h("h3", { text: w.h }), h("p", { text: w.p })));
     const wc = clear($("whyCards"));
     for (const w of L.why) wc.appendChild(h("div", { class: "card" }, h("h3", { text: w.h }), h("p", { text: w.p })));
     const rd = clear($("road"));
@@ -601,7 +606,6 @@
     document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
     for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = T(el.getAttribute("data-i18n"));
     $("lang").textContent = LANG === "zh" ? "EN" : "中文";
-    $("ghIssue").href = "https://github.com/" + REPO + "/issues/new";
     $("ver").textContent = "Kenoma CellAudit " + VER;
     renderAll();
   }
