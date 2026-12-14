@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenoma CellAudit — Data check</title>
 <meta name="description" content="Check your own battery test file in your browser: sampling, voltage resolution, noise, voltage-current timing, test content. The file never leaves your device.">
-<link rel="stylesheet" href="style.css?v=20261215d">
+<link rel="stylesheet" href="style.css?v=20261215e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 .dc-drop{display:block;border:1.5px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;background:var(--surface-1);cursor:pointer}
@@ -22,28 +22,28 @@
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="mark"><i></i></span><a href="index.html" style="color:inherit;text-decoration:none">Kenoma CellAudit</a></div>
-  <nav class="links"><a href="index.html" data-t="back"></a></nav>
+  <nav class="links"><a href="index.html" data-t="back">← Main demo</a></nav>
   <button class="lang" id="lang">中文</button>
 </div></header>
 
 <section><div class="wrap">
-  <div class="eyebrow" data-t="eyebrow"></div>
-  <h2 data-t="h"></h2>
-  <p class="lede" data-t="lede"></p>
-  <label class="dc-drop" id="drop"><input type="file" id="file" accept=".csv,.txt" hidden><span data-t="drop"></span></label>
+  <div class="eyebrow" data-t="eyebrow">Data check · runs in your browser</div>
+  <h2 data-t="h">Check your own test file</h2>
+  <p class="lede" data-t="lede">Drop a cycler export (CSV with time, voltage, current, optional temperature). Everything is computed on this page; the file is not uploaded anywhere. This page only runs generic measurement checks. The mechanism audit itself (which mechanisms your data supports, which test to run next) is not done in the browser.</p>
+  <label class="dc-drop" id="drop"><input type="file" id="file" accept=".csv,.txt" hidden><span data-t="drop">Drop a CSV file here, or click to choose</span></label>
   <div class="dc-row">
-    <label><span data-t="cap"></span> <input type="number" id="cap" min="0.1" step="0.01"> Ah</label>
-    <span class="note" data-t="cap_note"></span>
+    <label><span data-t="cap">Rated capacity (optional)</span> <input type="number" id="cap" min="0.1" step="0.01"> Ah</label>
+    <span class="note" data-t="cap_note">Read from the file header when present; used for state-of-charge span and low-rate content.</span>
   </div>
   <div id="dcStatus" class="note"></div>
   <div id="out"></div>
   <div class="panel" style="margin-top:22px">
-    <h3 data-t="verify_h"></h3>
-    <p class="dc-say" data-t="verify_p"></p>
+    <h3 data-t="verify_h">Check our published numbers yourself</h3>
+    <p class="dc-say" data-t="verify_p">Our real-cell work uses the public LG 18650HG2 data by Kollmeyer, Naguib and Skells (Mendeley Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0). Download file 549_HPPC.csv from the 25 degC folder and drop it here: the page puts the numbers it computes next to the numbers we published.</p>
   </div>
   <div class="panel">
-    <h3 data-t="lim_h"></h3>
-    <ul class="notes" id="lims"></ul>
+    <h3 data-t="lim_h">What this check does not tell you</h3>
+    <ul class="notes" id="lims"><!--bake:lims--><li>It does not say which battery mechanisms your data supports, or which test to run next — that is the audit, which is not run in the browser.</li><li>The finest accuracy claim your data can support depends on the cell and temperature; we will add it after our multi-temperature real-cell calibration.</li><li>Real-cell validation so far: one cell type (LG 18650HG2). Results for other cells carry that limit.</li><!--/bake--></ul>
   </div>
 </div></section>
 

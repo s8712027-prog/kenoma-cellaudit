@@ -4,208 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenoma CellAudit — Battery Mechanism Audit</title>
-<meta name="description" content="Know which battery mechanisms your data really supports, which test to run next, and which safety margins you can certify. Interactive concept prototype.">
-<meta property="og:title" content="Kenoma CellAudit — Battery Mechanism Audit">
-<meta property="og:description" content="Interactive concept prototype: mechanism audit, cost-aware test design, set-robust thermal certificates, knee early warning.">
-<link rel="stylesheet" href="style.css?v=20261215d">
+<meta name="description" content="See which battery mechanisms your test data really supports, which it rules out, and which test to run next. Concept prototype on synthetic cells, with preliminary results on a public LG 18650HG2 data set.">
+<link rel="canonical" href="https://s8712027-prog.github.io/kenoma-cellaudit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://s8712027-prog.github.io/kenoma-cellaudit/">
+<meta property="og:title" content="Kenoma CellAudit — Know which battery mechanisms your data really supports">
+<meta property="og:description" content="Keeps every explanation the data still allows, shows which ones it rules out, and picks the next test. Concept prototype on synthetic cells; preliminary results on a public LG 18650HG2 data set at six temperatures.">
+<link rel="stylesheet" href="style.css?v=20261215e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><span class="mark"><i></i></span><span>Kenoma CellAudit</span></div>
   <nav class="links">
-    <a href="#lab" data-i18n="nav_lab"></a><a href="#fleet" data-i18n="nav_fleet"></a>
-    <a href="#network" data-i18n="nav_net"></a><a href="#evidence" data-i18n="nav_ev"></a><a href="#real" data-i18n="nav_real"></a><a href="check.html" data-i18n="nav_check"></a>
-    <a href="#product" data-i18n="nav_prod"></a>
+    <a href="#lab" data-i18n="nav_lab">Live lab</a><a href="#fleet" data-i18n="nav_fleet">Fleet monitor</a>
+    <a href="#network" data-i18n="nav_net">Multi-lab</a><a href="#evidence" data-i18n="nav_ev">Evidence</a><a href="#real" data-i18n="nav_real">Real cells</a><a href="check.html" data-i18n="nav_check">Data check</a>
+    <a href="#product" data-i18n="nav_prod">Roadmap</a>
   </nav>
   <button class="lang" id="lang">中文</button>
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="eyebrow" data-i18n="hero_eyebrow"></div>
-  <h1 data-i18n="hero_h1"></h1>
-  <p class="sub" data-i18n="hero_sub"></p>
-  <div class="cta"><a class="btn primary" href="#lab" data-i18n="hero_cta1"></a><a class="btn" href="#evidence" data-i18n="hero_cta2"></a></div>
+  <div class="eyebrow" data-i18n="hero_eyebrow">Battery R&amp;D · mechanism audit · test design · safety certificates</div>
+  <h1 data-i18n="hero_h1">Know which battery mechanisms your data really supports — before you spend another week on the cycler.</h1>
+  <p class="sub" data-i18n="hero_sub">Kenoma CellAudit keeps every explanation your data still allows, says which ones are proven necessary, tells you when the true mechanism is missing from your model library, picks the cheapest test that settles the question, and issues thermal-envelope certificates that hold for every explanation still standing.</p>
+  <div class="cta"><a class="btn primary" href="#lab" data-i18n="hero_cta1">Try the live lab</a><a class="btn" href="#evidence" data-i18n="hero_cta2">See the evidence</a></div>
   <div class="kpis" id="kpis"></div>
-  <p class="note" data-i18n="hero_note" style="margin-top:12px"></p>
+  <p class="note" data-i18n="hero_note" style="margin-top:12px">All figures on this page come from the engine running on declared synthetic cells (36 hidden-cell scenarios, 4,644 audited test campaigns, 30-cell ageing fleet), checked again on fresh hidden cells generated after the design was frozen (two batches: 90 and 144 scenarios). First results on a public real cell are in the Real cells section.</p>
 </div></section>
 
 <section id="problem"><div class="wrap">
-  <div class="eyebrow" data-i18n="pb_eyebrow"></div>
-  <h2 data-i18n="pb_h"></h2>
-  <p class="lede" data-i18n="pb_lede"></p>
+  <div class="eyebrow" data-i18n="pb_eyebrow">The problem</div>
+  <h2 data-i18n="pb_h">A good fit is not an answer</h2>
+  <p class="lede" data-i18n="pb_lede">Battery teams spend cycler months characterising cells, and still argue about what limits them. Three gaps cost the most:</p>
   <div class="cards3">
-    <div class="card"><h3 data-i18n="pb1_h"></h3><p data-i18n="pb1_p"></p></div>
-    <div class="card"><h3 data-i18n="pb2_h"></h3><p data-i18n="pb2_p"></p></div>
-    <div class="card"><h3 data-i18n="pb3_h"></h3><p data-i18n="pb3_p"></p></div>
+    <div class="card"><h3 data-i18n="pb1_h">Many mechanisms, one curve</h3><p data-i18n="pb1_p">Diffusion, interfacial kinetics, film growth and fast interfacial layers can all fit the same voltage trace. Picking the best-scoring model hides the others — and decisions built on it inherit the bet.</p></div>
+    <div class="card"><h3 data-i18n="pb2_h">Tests chosen by habit</h3><p data-i18n="pb2_p">Labs default to the longest, richest protocol. Often a one-minute pulse at the right rate separates the open question for a fraction of the cycler time.</p></div>
+    <div class="card"><h3 data-i18n="pb3_h">Margins from one fitted model</h3><p data-i18n="pb3_p">Thermal and operating envelopes computed from a single fitted model over-state safety whenever another explanation that fits just as well heats faster.</p></div>
   </div>
 </div></section>
 
 <section id="lab"><div class="wrap">
-  <div class="eyebrow" data-i18n="lab_eyebrow"></div>
-  <h2 data-i18n="lab_h"></h2>
-  <p class="lede" data-i18n="lab_lede"></p>
+  <div class="eyebrow" data-i18n="lab_eyebrow">Live lab</div>
+  <h2 data-i18n="lab_h">Audit a hidden cell yourself</h2>
+  <p class="lede" data-i18n="lab_lede">Pick one of 12 hidden cells and an instrument grade. Run up to three tests. After each test the engine updates what is still possible, what is proven, what to run next, what you can predict, and which thermal limits you can certify. Reveal the cell at the end and compare your campaign with the engine's.</p>
   <div class="toolbar">
-    <span class="tg"><label data-i18n="lab_cell"></label><select id="cellSel"></select></span>
-    <span class="tg"><label data-i18n="lab_noise"></label><div class="seg" id="noiseSeg"></div></span>
-    <span class="tg"><label data-i18n="lab_mode"></label><div class="seg" id="modeSeg"></div></span>
+    <span class="tg"><label data-i18n="lab_cell">Hidden cell</label><select id="cellSel"></select></span>
+    <span class="tg"><label data-i18n="lab_noise">Voltage instrument</label><div class="seg" id="noiseSeg"></div></span>
+    <span class="tg"><label data-i18n="lab_mode">Engine</label><div class="seg" id="modeSeg"></div></span>
     <span class="spacer"></span>
     <span class="note" id="budget"></span>
-    <button class="btn" id="undoBtn" data-i18n="lab_undo"></button>
-    <button class="btn" id="resetBtn" data-i18n="lab_reset"></button>
-    <button class="btn" id="reportBtn" data-i18n="lab_report"></button>
-    <button class="btn primary" id="revealBtn" data-i18n="lab_reveal"></button>
+    <button class="btn" id="undoBtn" data-i18n="lab_undo">Undo</button>
+    <button class="btn" id="resetBtn" data-i18n="lab_reset">Reset</button>
+    <button class="btn" id="reportBtn" data-i18n="lab_report">Audit report</button>
+    <button class="btn primary" id="revealBtn" data-i18n="lab_reveal">Reveal the cell</button>
   </div>
   <div class="lab">
     <div>
-      <div class="panel"><h3><span data-i18n="bench_h"></span><span class="tag" data-i18n="bench_tag"></span></h3>
-        <p class="note" data-i18n="bench_note" style="margin:0 0 10px"></p>
+      <div class="panel"><h3><span data-i18n="bench_h">Test bench</span><span class="tag" data-i18n="bench_tag">pick up to 3</span></h3>
+        <p class="note" data-i18n="bench_note" style="margin:0 0 10px">Bars show the expected power of each test to settle the open questions, given what is known now. Cost includes set-up.</p>
         <div class="tests" id="tests"></div></div>
-      <div class="panel"><h3><span data-i18n="pre_h"></span><span class="tag" data-i18n="pre_tag"></span></h3>
+      <div class="panel"><h3><span data-i18n="pre_h">Before you test</span><span class="tag" data-i18n="pre_tag">no data needed</span></h3>
         <p class="note" id="preFor" style="margin:0 0 8px"></p>
         <div class="pre" id="pre"></div>
         <ul class="notes" id="preNotes"></ul></div>
     </div>
     <div>
-      <div class="panel"><h3><span data-i18n="ks_h"></span><span class="tag" data-i18n="ks_tag"></span></h3>
+      <div class="panel"><h3><span data-i18n="ks_h">Knowledge state</span><span class="tag" data-i18n="ks_tag">what is still possible</span></h3>
         <div id="verdict"></div>
         <div class="grid2 ks">
           <div class="lat" id="mechMap"></div>
-          <div><table class="ctab" id="ctab"></table><p class="note" data-i18n="ctab_note"></p></div>
+          <div><table class="ctab" id="ctab"></table><p class="note" data-i18n="ctab_note">Consistency is shown for transparency; the engine never keeps only the top-ranked model.</p></div>
         </div></div>
-      <div class="panel"><h3><span data-i18n="fit_h"></span></h3>
+      <div class="panel"><h3><span data-i18n="fit_h">Measured voltage and the competing explanations</span></h3>
         <div class="tabs" id="expTabs"></div>
         <div class="legendrow" id="fitLegend"></div>
         <div class="chart" id="fitChart"></div>
         <div class="legendrow" id="resLegend" style="margin-top:8px"></div>
         <div class="chart" id="resChart"></div>
-        <p class="note" data-i18n="fit_note"></p></div>
+        <p class="note" data-i18n="fit_note">Lower chart: misfit (model minus measurement). A ruled-out explanation leaves structure far beyond the instrument noise band.</p></div>
       <div>
-        <div class="panel"><h3><span data-i18n="pred_h"></span><span class="tag" data-i18n="pred_tag"></span></h3>
+        <div class="panel"><h3><span data-i18n="pred_h">What you can predict</span><span class="tag" data-i18n="pred_tag">unseen drive cycle</span></h3>
           <div class="legendrow" id="predLegend"></div>
           <div class="chart" id="predChart"></div>
           <p class="note" id="predNote"></p></div>
-        <div class="panel"><h3><span data-i18n="cert_h"></span><span class="tag" data-i18n="cert_tag"></span></h3>
+        <div class="panel"><h3><span data-i18n="cert_h">Thermal envelope certificate</span><span class="tag" data-i18n="cert_tag">time to reach 360 K</span></h3>
           <div class="seg" id="certMode" style="margin-bottom:10px"></div>
           <div class="cgrid" id="cgrid"></div>
           <p class="note" id="certNote"></p></div>
       </div>
-      <div class="panel reveal" id="revealPanel"><h3 data-i18n="rv_h"></h3><div id="revealBody"></div></div>
+      <div class="panel reveal" id="revealPanel"><h3 data-i18n="rv_h">Revealed</h3><div id="revealBody"></div></div>
     </div>
   </div>
 </div></section>
 
 <section id="fleet"><div class="wrap">
-  <div class="eyebrow" data-i18n="fl_eyebrow"></div>
-  <h2 data-i18n="fl_h"></h2>
-  <p class="lede" data-i18n="fl_lede"></p>
+  <div class="eyebrow" data-i18n="fl_eyebrow">Fleet monitor</div>
+  <h2 data-i18n="fl_h">Catch the knee before the cliff — from routine cycling data</h2>
+  <p class="lede" data-i18n="fl_lede">A 30-cell ageing fleet. The monitor watches four cheap per-checkpoint signals and raises a flag when the ageing rate switches — the onset of the capacity knee — while healthy cells stay quiet. A flag triggers a fresh mechanism audit.</p>
   <div class="kpis" id="flKpis" style="margin-bottom:18px"></div>
   <div class="chips" id="flChips"></div>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="fl_cap"></h3><div class="legendrow" id="flCapLeg"></div><div class="chart" id="flCap"></div></div>
-    <div class="panel"><h3 data-i18n="fl_score"></h3><div class="legendrow" id="flScoreLeg"></div><div class="chart" id="flScore"></div></div>
+    <div class="panel"><h3 data-i18n="fl_cap">Capacity</h3><div class="legendrow" id="flCapLeg"></div><div class="chart" id="flCap"></div></div>
+    <div class="panel"><h3 data-i18n="fl_score">Knee monitor vs simple fade-rate alarm</h3><div class="legendrow" id="flScoreLeg"></div><div class="chart" id="flScore"></div></div>
   </div>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="fl_ch"></h3><div class="tabs" id="flChTabs"></div><div class="chart" id="flCh"></div></div>
-    <div class="panel"><h3><span data-i18n="fl_geo"></span><span class="tag" data-i18n="fl_geo_tag"></span></h3><div class="chart" id="flGeo"></div><p class="note" data-i18n="fl_geo_note"></p></div>
+    <div class="panel"><h3 data-i18n="fl_ch">Routine signals</h3><div class="tabs" id="flChTabs"></div><div class="chart" id="flCh"></div></div>
+    <div class="panel"><h3><span data-i18n="fl_geo">Which direction your test can no longer see</span><span class="tag" data-i18n="fl_geo_tag">test relevance drift</span></h3><div class="chart" id="flGeo"></div><p class="note" data-i18n="fl_geo_note">How fast the reference test's sensitivity pattern turns as the cell ages: peaks mark when its blind spot moves and the test plan should be redesigned.</p></div>
   </div>
   <p class="note" id="flNote"></p>
 </div></section>
 
 <section id="network"><div class="wrap">
-  <div class="eyebrow" data-i18n="nw_eyebrow"></div>
-  <h2 data-i18n="nw_h"></h2>
-  <p class="lede" data-i18n="nw_lede"></p>
+  <div class="eyebrow" data-i18n="nw_eyebrow">Multi-lab</div>
+  <h2 data-i18n="nw_h">Merge what three labs know — without sharing raw data</h2>
+  <p class="lede" data-i18n="nw_lede">Three labs each test the same cell design with one test of their choice and share only their knowledge state. The merged answer is compared with pooling all raw data in one place.</p>
   <div class="toolbar" id="nwBar"></div>
   <div class="cards3" id="nwLabs"></div>
   <div class="grid2" style="margin-top:16px">
-    <div class="panel"><h3 data-i18n="nw_merge"></h3><div id="nwMerged"></div></div>
-    <div class="panel"><h3 data-i18n="nw_pool"></h3><div id="nwPooled"></div></div>
+    <div class="panel"><h3 data-i18n="nw_merge">Merged from knowledge states only</h3><div id="nwMerged"></div></div>
+    <div class="panel"><h3 data-i18n="nw_pool">Pooling all raw data (reference)</h3><div id="nwPooled"></div></div>
   </div>
   <p class="note" id="nwStat"></p>
 </div></section>
 
 <section id="evidence"><div class="wrap">
-  <div class="eyebrow" data-i18n="ev_eyebrow"></div>
-  <h2 data-i18n="ev_h"></h2>
-  <p class="lede" data-i18n="ev_lede"></p>
-  <div class="panel"><h3 data-i18n="ev_t1"></h3><table class="ev" id="evPolicy"></table><p class="note" data-i18n="ev_t1n"></p></div>
-  <div class="panel"><h3 data-i18n="ev_ho"></h3><p class="note" data-i18n="ev_hop"></p><table class="ev" id="evHoldout"></table><p class="note" id="evHoldoutN"></p></div>
+  <div class="eyebrow" data-i18n="ev_eyebrow">Evidence</div>
+  <h2 data-i18n="ev_h">Measured, not promised</h2>
+  <p class="lede" data-i18n="ev_lede">Every number below is produced by the engine on declared synthetic cells with the true mechanism sealed away from the inference. One design change came after a first evaluation: hidden effects fooled the engine on cheap tests, so full audit now checks the library premise before settling. The fresh-cell table is the independent check of that change.</p>
+  <div class="panel"><h3 data-i18n="ev_t1">Test-campaign policies (36 hidden-cell scenarios, up to 3 tests each)</h3><table class="ev" id="evPolicy"></table><p class="note" data-i18n="ev_t1n">Settled = one most-economical explanation left, or 'not in library'. Correct = that explanation is part of the true cell (or 'not in library' when it really is not). Exact = the full mechanism set of the true cell. Baselines stop as soon as one most-economical explanation is left; the engine stops when no remaining test is worth its cycler time.</p></div>
+  <div class="panel"><h3 data-i18n="ev_ho">Fresh cells never seen while the engine was designed</h3><p class="note" data-i18n="ev_hop">New hidden cells with parameters drawn from wider ranges (hysteresis strength and speed also varied), generated after the engine, its stop rules and the library check were fixed. Only the tests each policy chose were run.</p><table class="ev" id="evHoldout"></table><p class="note" id="evHoldoutN"></p></div>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="ev_t2"></h3><table class="ev" id="evTrust"></table></div>
-    <div class="panel"><h3 data-i18n="ev_t3"></h3><table class="ev" id="evFleet"></table></div>
+    <div class="panel"><h3 data-i18n="ev_t2">Trust</h3><table class="ev" id="evTrust"></table></div>
+    <div class="panel"><h3 data-i18n="ev_t3">Fleet knee monitor (fresh 30-cell fleet)</h3><table class="ev" id="evFleet"></table></div>
   </div>
-  <div class="panel"><h3 data-i18n="ev_t4"></h3><ul class="notes" id="evLimits" style="font-size:13.5px"></ul></div>
+  <div class="panel"><h3 data-i18n="ev_t4">Boundaries we state up front</h3><ul class="notes" id="evLimits" style="font-size:13.5px"><!--bake:lim--><li>Evidence level of this section: declared synthetic cells. First real-cell results (one public cell, six temperatures, preliminary) are in the Real cells section.</li><li>When the true mechanism is outside the library, the engine says so when the tests expose it. Quick mode can be fooled by tests that cannot expose it; full audit therefore insists on one test from a declared class (a sustained step followed by a rest) before settling. An effect that even this class cannot excite would still go unnoticed. On the first fresh batch the weakest hidden effect under the noisiest instrument slipped through once in 15; the check now depends on instrument noise, and on the second fresh batch all 24 hidden effects were caught.</li><li>At the noisiest instrument level the stronger library check costs some identification: on the second fresh batch the exact set was found for 33 of 40 in-library cells, against 38 under the previous rule. Most of the others stopped at a simpler explanation, with the true mechanism still standing but not yet proven necessary. Weak hidden effects were too rare in that batch (2 of 8) to show the benefit on fresh cells; the benefit rests on design trials.</li><li>Every adequacy test rejects a true explanation by chance at a small, fixed rate. On the fresh cells this cost the full audit one in-library cell in each batch (in the first batch the measured noise itself was unusually large there; the engine's fit was as good as the true parameters).</li><li>Larger models that contain the settled explanation are never declared unnecessary; data can prove a mechanism necessary, never superfluous.</li><li>Certificates are conditional on the declared operating window and thermal model; outside them no certificate is issued.</li><li>An earlier knee detector carried over from another domain missed half the knees here; it was replaced, and the replacement was frozen before the formal fleet.</li><!--/bake--></ul></div>
 </div></section>
 
 <section id="real"><div class="wrap">
-  <div class="eyebrow" data-i18n="rc_eyebrow"></div>
-  <h2 data-i18n="rc_h"></h2>
-  <p class="lede" data-i18n="rc_lede"></p>
+  <div class="eyebrow" data-i18n="rc_eyebrow">Real cells</div>
+  <h2 data-i18n="rc_h">First results on a public cell</h2>
+  <p class="lede" data-i18n="rc_lede">We ran the engine on public test data for the LG 18650HG2 cell (Kollmeyer, Naguib and Skells, Mendeley Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0) at six temperatures from −20 °C to 40 °C: at each, 11–13 tests — pulse tests at several states of charge, discharges at 2C and 0.5C, a slow C/20 discharge and charge, and two drive cycles. The answer has the same form as on synthetic cells: at each accuracy, which explanations still fit every test. The mixed drive cycles were never used for fitting; they test the predictions.</p>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="rc_t1"></h3>
+    <div class="panel"><h3 data-i18n="rc_t1">Best accuracy reached at each temperature</h3>
       <table class="ev">
-        <tr><th data-i18n="rc_temp"></th><th data-i18n="rc_acc"></th><th data-i18n="rc_res"></th></tr>
-        <tr><td>40 °C</td><td class="num">10.7 mV</td><td data-i18n="rc_yes"></td></tr>
-        <tr><td>25 °C</td><td class="num">17.1 mV</td><td data-i18n="rc_yes"></td></tr>
-        <tr><td>10 °C</td><td class="num">29.7 mV</td><td data-i18n="rc_no"></td></tr>
-        <tr><td>0 °C</td><td class="num">54.9 mV</td><td data-i18n="rc_no"></td></tr>
-        <tr><td>−10 °C</td><td class="num">85.7 mV</td><td data-i18n="rc_no"></td></tr>
-        <tr><td>−20 °C</td><td class="num">91.7 mV</td><td data-i18n="rc_no"></td></tr>
+        <tr><th data-i18n="rc_temp">Temperature</th><th data-i18n="rc_acc">Error on the worst-fitted test (RMS)</th><th data-i18n="rc_res">Explanations within 20 mV on every test</th></tr>
+        <tr><td>40 °C</td><td class="num">11 mV</td><td data-i18n="rc_yes">Yes</td></tr>
+        <tr><td>25 °C</td><td class="num">17 mV</td><td data-i18n="rc_yes">Yes</td></tr>
+        <tr><td>10 °C</td><td class="num">30 mV</td><td data-i18n="rc_no">None</td></tr>
+        <tr><td>0 °C</td><td class="num">55 mV</td><td data-i18n="rc_no">None</td></tr>
+        <tr><td>−10 °C</td><td class="num">86 mV</td><td data-i18n="rc_no">None</td></tr>
+        <tr><td>−20 °C</td><td class="num">92 mV</td><td data-i18n="rc_no">None</td></tr>
       </table>
-      <p class="note" data-i18n="rc_t1n"></p></div>
-    <div class="panel"><h3 data-i18n="rc_t2"></h3><ul class="notes" style="font-size:13.5px">
-      <li data-i18n="rc_l1"></li><li data-i18n="rc_l5"></li><li data-i18n="rc_l6"></li><li data-i18n="rc_l2"></li><li data-i18n="rc_l3"></li><li data-i18n="rc_l4"></li></ul></div>
+      <p class="note" data-i18n="rc_t1n">Each temperature is fitted on its own tests. Preliminary: one cell, fitted and scored on the same tests; the drive-cycle predictions below are the out-of-sample check. Where no explanation is within 20 mV, the engine reports that the library cannot explain the data at that accuracy, instead of naming the closest fit.</p>
+      <p class="note" data-i18n="rc_t1d">Error = root-mean-square difference between measured and predicted terminal voltage over one whole test; the table shows the test the best explanation fits worst. Currents run from 0.15 A to 18 A (C/20 to 6C; at −20 °C the data stay at or below 6 A). One cell, one test campaign, no repeats (n = 1): no cell-to-cell spread or repeatability is included. Voltage resolution 0.16 mV; values rounded to 1 mV. The library in this table has no temperature-dependent rates (see the note on temperature).</p>
+      <p class="note"><a href="https://data.mendeley.com/datasets/b5mj79w5w9/2" data-i18n="rc_src">Raw data: LG 18650HG2 data set on Mendeley Data (CC BY 4.0)</a></p></div>
+    <div class="panel"><h3 data-i18n="rc_t2">What the data asked for</h3><ul class="notes" style="font-size:13.5px">
+      <li data-i18n="rc_l1">The data pointed to two effects the first library did not have: concentration polarisation in the electrolyte, and solid-state transport that changes with state of charge. With them, the worst-test error at 25 °C went from 43 mV to 17 mV.</li><li data-i18n="rc_l5">The state-of-charge dependence found at 25 °C appeared again, at the same place, when the 40 °C and 10 °C data were each fitted on their own — a property of the cell, not of one data set.</li><li data-i18n="rc_l6">Below 0 °C accuracy falls sharply, and fitted values stop making physical sense, when every rate is held fixed within a temperature. The cell runs a few kelvin warmer or cooler from test to test, and that matters: letting the rates follow the measured cell temperature cut the error by a third to more than half at 10 °C and below, and by a quarter to a half on drive cycles never used for fitting (preliminary). The fitted temperature sensitivities are not yet physically consistent, and at 25–40 °C the extra freedom overfits.</li><li data-i18n="rc_l2">Still unexplained: inside 10-second pulses the response is not proportional to current. Small pulses keep moving more, large pulses less, than any explanation in the library allows.</li><li data-i18n="rc_l3">Still unexplained: after a net discharge at low state of charge, the voltage keeps relaxing for more than ten minutes, slower than any explanation in the library.</li><li data-i18n="rc_l4">An apparent direction-dependent memory came from the test protocol (discharge pulses are followed by 40 s rests, charge pulses by 10 min rests). Measured directly, these pulses show no switch between charge and discharge voltage branches.</li></ul></div>
   </div>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="rc_t5"></h3><p class="note" data-i18n="rc_t5p"></p>
+    <div class="panel"><h3 data-i18n="rc_t5">Predicting drive cycles it has never seen</h3><p class="note" data-i18n="rc_t5p">Share of measured voltage samples on the held-out mixed drive cycles that lie within the tolerance of the prediction. Our prediction is a range covering every explanation the tests still allow; the comparison uses only the single best fit, with the same tolerance and the same samples.</p>
       <table class="ev">
-        <tr><th data-i18n="rc_temp"></th><th data-i18n="rc_c1"></th><th data-i18n="rc_c2"></th></tr>
-        <tr><td>40 °C</td><td class="num">99.6%</td><td class="num">93.5%</td></tr>
-        <tr><td>25 °C</td><td class="num">94.9%</td><td class="num">86.4%</td></tr>
-        <tr><td>10 °C</td><td class="num">88.4%</td><td class="num">82.9%</td></tr>
-        <tr><td>0 °C</td><td class="num">99.96%</td><td class="num">95.8%</td></tr>
-        <tr><td>−10 °C</td><td class="num">88.5%</td><td class="num">79.4%</td></tr>
-        <tr><td>−20 °C</td><td class="num">73.3%</td><td class="num">58.0%</td></tr>
+        <tr><th data-i18n="rc_temp">Temperature</th><th data-i18n="rc_tol">Tolerance</th><th data-i18n="rc_cyc">Cycles</th><th data-i18n="rc_c1">Our prediction range</th><th data-i18n="rc_c2">Best fit only</th></tr>
+        <tr><td>40 °C</td><td class="num">20 mV</td><td class="num">3</td><td class="num">&gt;99%</td><td class="num">94%</td></tr>
+        <tr><td>25 °C</td><td class="num">20 mV</td><td class="num">8</td><td class="num">95%</td><td class="num">86%</td></tr>
+        <tr><td>10 °C</td><td class="num">30 mV</td><td class="num">7</td><td class="num">88%</td><td class="num">83%</td></tr>
+        <tr><td>0 °C</td><td class="num">100 mV</td><td class="num">7</td><td class="num">&gt;99%</td><td class="num">96%</td></tr>
+        <tr><td>−10 °C</td><td class="num">100 mV</td><td class="num">8</td><td class="num">89%</td><td class="num">79%</td></tr>
+        <tr><td>−20 °C</td><td class="num">100 mV</td><td class="num">8</td><td class="num">73%</td><td class="num">58%</td></tr>
       </table>
-      <p class="note" data-i18n="rc_t5n"></p></div>
-    <div class="panel"><h3 data-i18n="rc_t6"></h3><ul class="notes" style="font-size:13.5px">
-      <li data-i18n="rc_m1"></li><li data-i18n="rc_m2"></li><li data-i18n="rc_m3"></li></ul></div>
+      <p class="note" data-i18n="rc_t5n">Tolerance = the accuracy level used at that temperature: the finest level at which at least one explanation fits every test (20 mV at 40 and 25 °C, 30 mV at 10 °C, 100 mV below 0 °C). Compare within a row, not across rows: 0 °C scores high because its worst-test error (55 mV) is far inside 100 mV, while −10 °C and −20 °C (86 and 92 mV) sit close to it. At 40 °C five of the eight cycles stop before reaching the scored state-of-charge range, leaving three. In every row our range covers 4–15 points more than the best fit. Coverage rounded to whole percent; one cell (n = 1).</p></div>
+    <div class="panel"><h3 data-i18n="rc_t6">When the data cannot tell explanations apart</h3><ul class="notes" style="font-size:13.5px">
+      <li data-i18n="rc_m1">At the accuracy reachable on this cell, every candidate explanation predicts almost the same voltage on any single test. No test can rule one out.</li><li data-i18n="rc_m2">The engine therefore made no call. A fixed test order that stops once the simplest explanation is left standing declared the simplest model sufficient after its first test — at all six temperatures. Using every test shows that conclusion is wrong each time.</li><li data-i18n="rc_m3">How much cycler time the engine saves on real cells cannot be measured yet: that needs a library accurate enough to separate the candidates. Thermal envelopes were never exceeded on 41 drive cycles, but on this data the best fit alone was not exceeded either.</li></ul></div>
   </div>
   <div class="grid2">
-    <div class="panel"><h3 data-i18n="rc_t3"></h3><p class="note" data-i18n="rc_t3p"></p>
+    <div class="panel"><h3 data-i18n="rc_t3">Check our numbers yourself</h3><p class="note" data-i18n="rc_t3p">Data-quality numbers we computed for file 549_HPPC.csv (25 °C pulse test) of the public set. Download the file and drop it into the data-check page: it computes the same numbers in your browser and puts them next to these. Values here are rounded; the data check shows them in full, so you can compare digit by digit.</p>
       <table class="ev">
-        <tr><td data-i18n="rc_n1"></td><td class="num">0.16 mV</td></tr>
-        <tr><td data-i18n="rc_n2"></td><td class="num">0.046 mV</td></tr>
-        <tr><td data-i18n="rc_n3"></td><td class="num">0 mV</td></tr>
-        <tr><td data-i18n="rc_n4"></td><td class="num">190</td></tr>
-        <tr><td data-i18n="rc_n5"></td><td class="num">17.61 mΩ</td></tr>
-        <tr><td data-i18n="rc_n6"></td><td class="num">1.26 mΩ</td></tr>
-        <tr><td data-i18n="rc_n7"></td><td class="num">0.941</td></tr>
-        <tr><td data-i18n="rc_n8"></td><td class="num">2.7771 Ah</td></tr>
+        <tr><td data-i18n="rc_n1">Smallest voltage change</td><td class="num">0.16 mV</td></tr>
+        <tr><td data-i18n="rc_n2">Equivalent measurement error</td><td class="num">0.05 mV</td></tr>
+        <tr><td data-i18n="rc_n3">Robust noise at rest</td><td class="num">0 mV</td></tr>
+        <tr><td data-i18n="rc_n4">Current steps larger than 1 A</td><td class="num">190</td></tr>
+        <tr><td data-i18n="rc_n5">Apparent resistance at the step sample</td><td class="num">17.6 mΩ</td></tr>
+        <tr><td data-i18n="rc_n6">…one sample later</td><td class="num">1.3 mΩ</td></tr>
+        <tr><td data-i18n="rc_n7">Share of the jump in the step sample</td><td class="num">0.94</td></tr>
+        <tr><td data-i18n="rc_n8">Net charge span</td><td class="num">2.78 Ah</td></tr>
       </table>
-      <p style="margin-top:14px"><a class="btn primary" href="check.html" data-i18n="rc_cta"></a></p></div>
-    <div class="panel"><h3 data-i18n="rc_t4"></h3><p class="note" data-i18n="rc_t4p"></p></div>
+      <p style="margin-top:14px"><a class="btn primary" href="check.html" data-i18n="rc_cta">Open the data check</a></p></div>
+    <div class="panel"><h3 data-i18n="rc_t4">Analyse your own cell</h3><p class="note" data-i18n="rc_t4p">The data check runs in your browser and only measures data quality; your file never leaves your device. The full mechanism audit runs on our machines and returns a report that states effects only. How to send data for it will be announced here.</p></div>
   </div>
+  <div class="panel" id="scope"><h3 data-i18n="sc_h">What these results are not</h3><ul class="notes" style="font-size:13.5px">
+      <li data-i18n="sc_1">Not a substitute for destructive (abuse), safety or life testing. The audit says which explanations the data allows; it does not show how or when a cell fails.</li><li data-i18n="sc_2">Support is not proof of cause. An explanation that fits every test is consistent with the data; a mechanism outside the library may fit as well.</li><li data-i18n="sc_3">Not a release or qualification decision. Voltage and thermal envelopes hold only for the conditions tested, on the cell tested.</li><li data-i18n="sc_4">Evidence levels are labelled: the lab, fleet and benchmark sections use declared synthetic cells; this section uses one public real cell (n = 1), with no cell-to-cell spread, ageing or repeatability.</li></ul></div>
 </div></section>
 
 <section id="product"><div class="wrap">
-  <div class="eyebrow" data-i18n="pr_eyebrow"></div>
-  <h2 data-i18n="pr_h"></h2>
-  <h3 style="margin:34px 0 12px" data-i18n="pr_why_h"></h3>
-  <div class="cards3" id="whyCards"></div>
-  <h3 style="margin:34px 0 12px" data-i18n="rd_h"></h3>
-  <div class="road" id="road"></div>
+  <div class="eyebrow" data-i18n="pr_eyebrow">Technology</div>
+  <h2 data-i18n="pr_h">What makes it different, and what comes next</h2>
+  <h3 style="margin:34px 0 12px" data-i18n="pr_why_h">Why it is different</h3>
+  <div class="cards3" id="whyCards"><!--bake:why--><div class="card"><h3>Keeps every explanation</h3><p>Never collapses to the top-scoring model. Two kinds of 'don't know' are separated: 'cannot tell apart' and 'not in your library'.</p></div><div class="card"><h3>Chooses tests for value per hour</h3><p>Expected settling power divided by cycler time — the richest protocol wins only when it is actually worth it.</p></div><div class="card"><h3>Certifies what every explanation allows</h3><p>Envelopes hold for all explanations still standing; when the premise fails, no certificate is issued.</p></div><!--/bake--></div>
+  <h3 style="margin:34px 0 12px" data-i18n="rd_h">Roadmap</h3>
+  <div class="road" id="road"><!--bake:road--><div class="card"><h3>Now · concept prototype</h3><p>Engine, lab, fleet monitor and multi-lab merge running on declared synthetic cells.</p></div><div class="card"><h3>Next · real-cell data</h3><p>Run the engine on real cycler data and measure whether its verdicts, test choices and certificates hold on real cells.</p></div><!--/bake--></div>
 </div></section>
 
 
 <footer><div class="wrap">
-  <p data-i18n="ft_1"></p>
-  <p data-i18n="ft_2"></p>
+  <p data-i18n="ft_1">Kenoma CellAudit — concept prototype. Results shown are from declared synthetic cells, not from any real product or chemistry.</p>
+  <p data-i18n="ft_2">© 2026 Kenoma. All rights reserved. This page shows results only; the engine is not published.</p>
   <p id="ver"></p>
 </div></footer>
-<script src="i18n.js?v=20261215d"></script>
-<script src="charts.js?v=20261215d"></script>
-<script src="app.js?v=20261215d"></script>
+<script src="i18n.js?v=20261215e"></script>
+<script src="charts.js?v=20261215e"></script>
+<script src="app.js?v=20261215e"></script>
 </body>
 </html>
