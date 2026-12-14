@@ -35,14 +35,16 @@ The boundaries — what the engine cannot see, and the small fixed rate at which
 | Fleet monitor | 30-cell ageing fleet: knee warning vs a fade-rate alarm, routine signals, test-relevance drift |
 | Multi-lab | Three labs, one test each, merged from knowledge states only vs pooling all raw data |
 | Evidence | Every headline number, the fresh-cell check, and the boundaries stated up front |
+| Real cells | First results on public LG 18650HG2 data (25 °C, preliminary): which explanations still fit every test at each accuracy, and what remains unexplained |
+| Data check | Drop your own cycler export: sampling, voltage resolution, noise, timing and test content, computed in your browser; the file never leaves your device |
 
 ## Evidence level
 
-All results come from the engine running on **declared synthetic cells** (36 hidden-cell scenarios, 4,644 audited knowledge states, a 30-cell ageing fleet), checked again on two batches of fresh hidden cells. The true mechanism of each cell is sealed away from the inference and used only to score. Testing on real-cell data is the next step.
+All results come from the engine running on **declared synthetic cells** (36 hidden-cell scenarios, 4,644 audited knowledge states, a 30-cell ageing fleet), checked again on two batches of fresh hidden cells. The true mechanism of each cell is sealed away from the inference and used only to score. First results on a public real cell (LG 18650HG2, 25 °C, preliminary) are in the Real cells section of the site.
 
 ## What is in this repository
 
-Only the static page and precomputed results (`data/`). **The engine is not published**; the page performs no inference — it looks up and draws results produced offline.
+Only the static pages and precomputed results (`data/`). **The engine is not published**; the pages perform no inference — the main page looks up and draws results produced offline, and the data-check page runs generic measurement checks only.
 
 ---
 
@@ -73,7 +75,7 @@ CellAudit 是給電池研發、驗證與安全團隊的稽核引擎：
 
 引擎看不到什麼、以及任何充分性檢定都有的固定小機率誤拒，都寫在網站的「證據」區。
 
-證據等級：宣告式合成電芯（36 個隱藏電芯情境、4,644 個稽核狀態、30 顆電芯老化車隊），並在兩批新隱藏電芯上重新檢驗；真實機制在推論端封存、只用來評分。下一步是用真實電芯資料檢驗。
+證據等級：宣告式合成電芯（36 個隱藏電芯情境、4,644 個稽核狀態、30 顆電芯老化車隊），並在兩批新隱藏電芯上重新檢驗；真實機制在推論端封存、只用來評分。公開真實電芯（LG 18650HG2，25 °C，初步）的第一批結果在網站的「真實電芯」一節；「資料體檢」頁可以在瀏覽器裡檢查你自己的測試檔，檔案不會離開你的裝置。
 
 本儲存庫只有靜態頁面與預先算好的結果；**引擎未公開**，頁面不做任何推論。
 

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenoma CellAudit — Data check</title>
+<meta name="description" content="Check your own battery test file in your browser: sampling, voltage resolution, noise, voltage-current timing, test content. The file never leaves your device.">
+<link rel="stylesheet" href="style.css?v=20261214d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+.dc-drop{display:block;border:1.5px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;background:var(--surface-1);cursor:pointer}
+.dc-drop.over{border-color:var(--series-1);background:var(--accent-soft)}
+.dc-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.dc-row input[type=number]{width:90px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--text-primary);padding:6px 8px}
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:18px}
+.dc-v{font-family:var(--mono)}
+.dc-say{color:var(--text-secondary);font-size:13px;margin:8px 0 0}
+.dc-ok{color:#62d47a}.dc-miss{color:#f1b04c}
+#dcStatus{min-height:22px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="mark"><i></i></span><a href="index.html" style="color:inherit;text-decoration:none">Kenoma CellAudit</a></div>
+  <nav class="links"><a href="index.html" data-t="back"></a></nav>
+  <button class="lang" id="lang">中文</button>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow" data-t="eyebrow"></div>
+  <h2 data-t="h"></h2>
+  <p class="lede" data-t="lede"></p>
+  <label class="dc-drop" id="drop"><input type="file" id="file" accept=".csv,.txt" hidden><span data-t="drop"></span></label>
+  <div class="dc-row">
+    <label><span data-t="cap"></span> <input type="number" id="cap" min="0.1" step="0.01"> Ah</label>
+    <span class="note" data-t="cap_note"></span>
+  </div>
+  <div id="dcStatus" class="note"></div>
+  <div id="out"></div>
+  <div class="panel" style="margin-top:22px">
+    <h3 data-t="verify_h"></h3>
+    <p class="dc-say" data-t="verify_p"></p>
+  </div>
+  <div class="panel">
+    <h3 data-t="lim_h"></h3>
+    <ul class="notes" id="lims"></ul>
+  </div>
+</div></section>
+
+<script src="datacheck.js?v=20261214b"></script>
+<script src="checkpage.js?v=20261214b"></script>
+</body>
+</html>
