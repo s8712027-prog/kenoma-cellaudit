@@ -166,3 +166,5 @@ ul.notes li.lib-ok::marker{color:#62d47a}
 ul.notes li.lib-open{color:var(--text-primary)}
 ul.notes li.lib-open::marker{color:#f1b04c}
 .toolbar .tg{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
+/* wide tables scroll inside their panel on narrow screens instead of widening the page (12-15) */
+@media (max-width:600px){.panel table.ev{display:block;overflow-x:auto;max-width:100%}.lab>*{min-width:0}.cgrid{overflow-x:auto}.grid2>*{min-width:0}.lat{max-width:100%;overflow-x:auto}table.ctab{display:block;overflow-x:auto;max-width:100%}}

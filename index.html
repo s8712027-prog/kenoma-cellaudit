@@ -7,7 +7,7 @@
 <meta name="description" content="Know which battery mechanisms your data really supports, which test to run next, and which safety margins you can certify. Interactive concept prototype.">
 <meta property="og:title" content="Kenoma CellAudit — Battery Mechanism Audit">
 <meta property="og:description" content="Interactive concept prototype: mechanism audit, cost-aware test design, set-robust thermal certificates, knee early warning.">
-<link rel="stylesheet" href="style.css?v=20261214d">
+<link rel="stylesheet" href="style.css?v=20261215b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -145,15 +145,32 @@
   <div class="grid2">
     <div class="panel"><h3 data-i18n="rc_t1"></h3>
       <table class="ev">
-        <tr><th data-i18n="rc_acc"></th><th data-i18n="rc_res"></th></tr>
-        <tr><td>2 mV</td><td data-i18n="rc_none"></td></tr>
-        <tr><td>5 mV</td><td data-i18n="rc_none"></td></tr>
-        <tr><td>10 mV</td><td data-i18n="rc_none"></td></tr>
-        <tr><td>20 mV</td><td data-i18n="rc_one"></td></tr>
+        <tr><th data-i18n="rc_temp"></th><th data-i18n="rc_acc"></th><th data-i18n="rc_res"></th></tr>
+        <tr><td>40 °C</td><td class="num">10.7 mV</td><td data-i18n="rc_yes"></td></tr>
+        <tr><td>25 °C</td><td class="num">17.1 mV</td><td data-i18n="rc_yes"></td></tr>
+        <tr><td>10 °C</td><td class="num">29.7 mV</td><td data-i18n="rc_no"></td></tr>
+        <tr><td>0 °C</td><td class="num">54.9 mV</td><td data-i18n="rc_no"></td></tr>
+        <tr><td>−10 °C</td><td class="num">85.7 mV</td><td data-i18n="rc_no"></td></tr>
+        <tr><td>−20 °C</td><td class="num">91.7 mV</td><td data-i18n="rc_no"></td></tr>
       </table>
       <p class="note" data-i18n="rc_t1n"></p></div>
     <div class="panel"><h3 data-i18n="rc_t2"></h3><ul class="notes" style="font-size:13.5px">
-      <li data-i18n="rc_l1"></li><li data-i18n="rc_l2"></li><li data-i18n="rc_l3"></li><li data-i18n="rc_l4"></li></ul></div>
+      <li data-i18n="rc_l1"></li><li data-i18n="rc_l5"></li><li data-i18n="rc_l6"></li><li data-i18n="rc_l2"></li><li data-i18n="rc_l3"></li><li data-i18n="rc_l4"></li></ul></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3 data-i18n="rc_t5"></h3><p class="note" data-i18n="rc_t5p"></p>
+      <table class="ev">
+        <tr><th data-i18n="rc_temp"></th><th data-i18n="rc_c1"></th><th data-i18n="rc_c2"></th></tr>
+        <tr><td>40 °C</td><td class="num">99.6%</td><td class="num">93.5%</td></tr>
+        <tr><td>25 °C</td><td class="num">94.9%</td><td class="num">86.4%</td></tr>
+        <tr><td>10 °C</td><td class="num">88.4%</td><td class="num">82.9%</td></tr>
+        <tr><td>0 °C</td><td class="num">99.96%</td><td class="num">95.8%</td></tr>
+        <tr><td>−10 °C</td><td class="num">88.5%</td><td class="num">79.4%</td></tr>
+        <tr><td>−20 °C</td><td class="num">73.3%</td><td class="num">58.0%</td></tr>
+      </table>
+      <p class="note" data-i18n="rc_t5n"></p></div>
+    <div class="panel"><h3 data-i18n="rc_t6"></h3><ul class="notes" style="font-size:13.5px">
+      <li data-i18n="rc_m1"></li><li data-i18n="rc_m2"></li><li data-i18n="rc_m3"></li></ul></div>
   </div>
   <div class="grid2">
     <div class="panel"><h3 data-i18n="rc_t3"></h3><p class="note" data-i18n="rc_t3p"></p>
@@ -187,8 +204,8 @@
   <p data-i18n="ft_2"></p>
   <p id="ver"></p>
 </div></footer>
-<script src="i18n.js?v=20261214d"></script>
-<script src="charts.js?v=20261214d"></script>
-<script src="app.js?v=20261214d"></script>
+<script src="i18n.js?v=20261215b"></script>
+<script src="charts.js?v=20261215b"></script>
+<script src="app.js?v=20261215b"></script>
 </body>
 </html>
