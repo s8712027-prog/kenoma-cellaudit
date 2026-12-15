@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kenoma CellAudit — Battery Mechanism Audit</title>
-<meta name="description" content="See which battery mechanisms your test data really supports, which it rules out, and which test to run next. Concept prototype on synthetic cells, with preliminary results on a public LG 18650HG2 data set.">
+<meta name="description" content="See which battery mechanisms your test data really supports, which it rules out, and which test to run next. Concept prototype on synthetic cells, with preliminary results on public LG 18650HG2 and Panasonic 18650PF data sets.">
 <link rel="canonical" href="https://s8712027-prog.github.io/kenoma-cellaudit/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://s8712027-prog.github.io/kenoma-cellaudit/">
 <meta property="og:title" content="Kenoma CellAudit — Know which battery mechanisms your data really supports">
-<meta property="og:description" content="Keeps every explanation the data still allows, shows which ones it rules out, and picks the next test. Concept prototype on synthetic cells; preliminary results on a public LG 18650HG2 data set at six temperatures.">
-<link rel="stylesheet" href="style.css?v=20261215e">
+<meta property="og:description" content="Keeps every explanation the data still allows, shows which ones it rules out, and picks the next test. Concept prototype on synthetic cells; preliminary results on public LG 18650HG2 (six temperatures) and Panasonic 18650PF data sets.">
+<link rel="stylesheet" href="style.css?v=20261215f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23338ced'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='none' stroke='%230d1014' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -30,7 +30,7 @@
   <p class="sub" data-i18n="hero_sub">Kenoma CellAudit keeps every explanation your data still allows, says which ones are proven necessary, tells you when the true mechanism is missing from your model library, picks the cheapest test that settles the question, and issues thermal-envelope certificates that hold for every explanation still standing.</p>
   <div class="cta"><a class="btn primary" href="#lab" data-i18n="hero_cta1">Try the live lab</a><a class="btn" href="#evidence" data-i18n="hero_cta2">See the evidence</a></div>
   <div class="kpis" id="kpis"></div>
-  <p class="note" data-i18n="hero_note" style="margin-top:12px">All figures on this page come from the engine running on declared synthetic cells (36 hidden-cell scenarios, 4,644 audited test campaigns, 30-cell ageing fleet), checked again on fresh hidden cells generated after the design was frozen (two batches: 90 and 144 scenarios). First results on a public real cell are in the Real cells section.</p>
+  <p class="note" data-i18n="hero_note" style="margin-top:12px">All figures on this page come from the engine running on declared synthetic cells (36 hidden-cell scenarios, 4,644 audited test campaigns, 30-cell ageing fleet), checked again on fresh hidden cells generated after the design was frozen (two batches: 90 and 144 scenarios). First results on two public real cells are in the Real cells section.</p>
 </div></section>
 
 <section id="problem"><div class="wrap">
@@ -138,7 +138,7 @@
     <div class="panel"><h3 data-i18n="ev_t2">Trust</h3><table class="ev" id="evTrust"></table></div>
     <div class="panel"><h3 data-i18n="ev_t3">Fleet knee monitor (fresh 30-cell fleet)</h3><table class="ev" id="evFleet"></table></div>
   </div>
-  <div class="panel"><h3 data-i18n="ev_t4">Boundaries we state up front</h3><ul class="notes" id="evLimits" style="font-size:13.5px"><!--bake:lim--><li>Evidence level of this section: declared synthetic cells. First real-cell results (one public cell, six temperatures, preliminary) are in the Real cells section.</li><li>When the true mechanism is outside the library, the engine says so when the tests expose it. Quick mode can be fooled by tests that cannot expose it; full audit therefore insists on one test from a declared class (a sustained step followed by a rest) before settling. An effect that even this class cannot excite would still go unnoticed. On the first fresh batch the weakest hidden effect under the noisiest instrument slipped through once in 15; the check now depends on instrument noise, and on the second fresh batch all 24 hidden effects were caught.</li><li>At the noisiest instrument level the stronger library check costs some identification: on the second fresh batch the exact set was found for 33 of 40 in-library cells, against 38 under the previous rule. Most of the others stopped at a simpler explanation, with the true mechanism still standing but not yet proven necessary. Weak hidden effects were too rare in that batch (2 of 8) to show the benefit on fresh cells; the benefit rests on design trials.</li><li>Every adequacy test rejects a true explanation by chance at a small, fixed rate. On the fresh cells this cost the full audit one in-library cell in each batch (in the first batch the measured noise itself was unusually large there; the engine's fit was as good as the true parameters).</li><li>Larger models that contain the settled explanation are never declared unnecessary; data can prove a mechanism necessary, never superfluous.</li><li>Certificates are conditional on the declared operating window and thermal model; outside them no certificate is issued.</li><li>An earlier knee detector carried over from another domain missed half the knees here; it was replaced, and the replacement was frozen before the formal fleet.</li><!--/bake--></ul></div>
+  <div class="panel"><h3 data-i18n="ev_t4">Boundaries we state up front</h3><ul class="notes" id="evLimits" style="font-size:13.5px"><!--bake:lim--><li>Evidence level of this section: declared synthetic cells. First real-cell results (one public cell at six temperatures and a second cell at 25 °C, preliminary) are in the Real cells section.</li><li>When the true mechanism is outside the library, the engine says so when the tests expose it. Quick mode can be fooled by tests that cannot expose it; full audit therefore insists on one test from a declared class (a sustained step followed by a rest) before settling. An effect that even this class cannot excite would still go unnoticed. On the first fresh batch the weakest hidden effect under the noisiest instrument slipped through once in 15; the check now depends on instrument noise, and on the second fresh batch all 24 hidden effects were caught.</li><li>At the noisiest instrument level the stronger library check costs some identification: on the second fresh batch the exact set was found for 33 of 40 in-library cells, against 38 under the previous rule. Most of the others stopped at a simpler explanation, with the true mechanism still standing but not yet proven necessary. Weak hidden effects were too rare in that batch (2 of 8) to show the benefit on fresh cells; the benefit rests on design trials.</li><li>Every adequacy test rejects a true explanation by chance at a small, fixed rate. On the fresh cells this cost the full audit one in-library cell in each batch (in the first batch the measured noise itself was unusually large there; the engine's fit was as good as the true parameters).</li><li>Larger models that contain the settled explanation are never declared unnecessary; data can prove a mechanism necessary, never superfluous.</li><li>Certificates are conditional on the declared operating window and thermal model; outside them no certificate is issued.</li><li>An earlier knee detector carried over from another domain missed half the knees here; it was replaced, and the replacement was frozen before the formal fleet.</li><!--/bake--></ul></div>
 </div></section>
 
 <section id="real"><div class="wrap">
@@ -178,6 +178,18 @@
       <li data-i18n="rc_m1">At the accuracy reachable on this cell, every candidate explanation predicts almost the same voltage on any single test. No test can rule one out.</li><li data-i18n="rc_m2">The engine therefore made no call. A fixed test order that stops once the simplest explanation is left standing declared the simplest model sufficient after its first test — at all six temperatures. Using every test shows that conclusion is wrong each time.</li><li data-i18n="rc_m3">How much cycler time the engine saves on real cells cannot be measured yet: that needs a library accurate enough to separate the candidates. Thermal envelopes were never exceeded on 41 drive cycles, but on this data the best fit alone was not exceeded either.</li></ul></div>
   </div>
   <div class="grid2">
+    <div class="panel"><h3 data-i18n="pc_t">A second cell: Panasonic 18650PF at 25 °C</h3><p class="note" data-i18n="pc_p">To see whether this behaviour carries over, we ran the engine unchanged on a different cell from another maker: the Panasonic 18650PF (2.9 Ah; Kollmeyer, Mendeley Data, doi:10.17632/wykht8y7tg.1, CC BY 4.0). 13 tests at 25 °C: pulse tests at ten states of charge with pulses up to 6C (17 A), a 1C discharge and two 15-minute drive-cycle segments. Four mixed drive cycles were held out. Our predictions for this run were written down before fitting; 9 of 14 came true.</p>
+      <table class="ev">
+        <tr><th data-i18n="pc_cell">Cell</th><th data-i18n="pc_acc">Worst-test error</th><th data-i18n="pc_in20">Within 20 mV</th><th data-i18n="rc_tol">Tolerance</th><th data-i18n="pc_held">Held-out cycles</th><th data-i18n="rc_c1">Our prediction range</th><th data-i18n="rc_c2">Best fit only</th></tr>
+        <tr><td>LG 18650HG2</td><td class="num">17 mV</td><td data-i18n="rc_yes">Yes</td><td class="num">20 mV</td><td class="num">8</td><td class="num">95%</td><td class="num">86%</td></tr>
+        <tr><td>Panasonic 18650PF</td><td class="num">33 mV</td><td data-i18n="rc_no">None</td><td class="num">50 mV</td><td class="num">4</td><td class="num">&gt;99%</td><td class="num">96%</td></tr>
+      </table>
+      <p class="note" data-i18n="pc_tn">Both at 25 °C, same definitions as the tables above. Tolerance = the finest level at which an explanation fits every test of that cell. At 50 mV the prediction band is wide, so the Panasonic coverage says less than the LG row at 20 mV; at 30 mV the LG row reads &gt;99% and 96%. One cell of each (n = 1).</p>
+      <p class="note"><a href="https://data.mendeley.com/datasets/wykht8y7tg/1" data-i18n="pc_src">Raw data: Panasonic 18650PF data set on Mendeley Data (CC BY 4.0)</a></p></div>
+    <div class="panel"><h3 data-i18n="pc_t2">What carried over to a second cell</h3><ul class="notes" style="font-size:13.5px">
+      <li data-i18n="pc_l1">Reproduced: no explanation fits within 20 mV, so the engine reports that the library cannot explain this cell at that accuracy. The error sits in the high-current periods; during rests the fit is within a few to 20 mV.</li><li data-i18n="pc_l2">Reproduced: the engine again made no call. Both fixed test orders declared the simplest model sufficient after a single test (the 1C discharge, under one hour of cycler time); using every test (43 hours) shows that is wrong.</li><li data-i18n="pc_l3">State-of-charge dependence again gave the largest gain, but this cell's data did not fix where transport is slowest: one candidate shape put it at the edge of the scored range, another reversed it. The same method did not recreate the LG location here, so that location is not something the method produces on its own; it still rests on one cell.</li><li data-i18n="pc_l4">Letting the rates follow measured cell temperature improved the fit by 11% but made the held-out drive cycles worse (22 to 24 mV RMS), with temperature sensitivities that are not physical: the same pattern as LG at 25 °C.</li><li data-i18n="pc_l5">Not yet ruled out on the data side: the tests start from full-charge states a few millivolts apart, and the open-circuit curve comes from a slow discharge recorded two months after the other tests. Other temperatures of this cell have not been run.</li></ul></div>
+  </div>
+  <div class="grid2">
     <div class="panel"><h3 data-i18n="rc_t3">Check our numbers yourself</h3><p class="note" data-i18n="rc_t3p">Data-quality numbers we computed for file 549_HPPC.csv (25 °C pulse test) of the public set. Download the file and drop it into the data-check page: it computes the same numbers in your browser and puts them next to these. Values here are rounded; the data check shows them in full, so you can compare digit by digit.</p>
       <table class="ev">
         <tr><td data-i18n="rc_n1">Smallest voltage change</td><td class="num">0.16 mV</td></tr>
@@ -193,7 +205,7 @@
     <div class="panel"><h3 data-i18n="rc_t4">Analyse your own cell</h3><p class="note" data-i18n="rc_t4p">The data check runs in your browser and only measures data quality; your file never leaves your device. The full mechanism audit runs on our machines and returns a report that states effects only. How to send data for it will be announced here.</p></div>
   </div>
   <div class="panel" id="scope"><h3 data-i18n="sc_h">What these results are not</h3><ul class="notes" style="font-size:13.5px">
-      <li data-i18n="sc_1">Not a substitute for destructive (abuse), safety or life testing. The audit says which explanations the data allows; it does not show how or when a cell fails.</li><li data-i18n="sc_2">Support is not proof of cause. An explanation that fits every test is consistent with the data; a mechanism outside the library may fit as well.</li><li data-i18n="sc_3">Not a release or qualification decision. Voltage and thermal envelopes hold only for the conditions tested, on the cell tested.</li><li data-i18n="sc_4">Evidence levels are labelled: the lab, fleet and benchmark sections use declared synthetic cells; this section uses one public real cell (n = 1), with no cell-to-cell spread, ageing or repeatability.</li></ul></div>
+      <li data-i18n="sc_1">Not a substitute for destructive (abuse), safety or life testing. The audit says which explanations the data allows; it does not show how or when a cell fails.</li><li data-i18n="sc_2">Support is not proof of cause. An explanation that fits every test is consistent with the data; a mechanism outside the library may fit as well.</li><li data-i18n="sc_3">Not a release or qualification decision. Voltage and thermal envelopes hold only for the conditions tested, on the cell tested.</li><li data-i18n="sc_4">Evidence levels are labelled: the lab, fleet and benchmark sections use declared synthetic cells; this section uses two public real cells, one of each type (n = 1), with no cell-to-cell spread, ageing or repeatability.</li></ul></div>
 </div></section>
 
 <section id="product"><div class="wrap">
@@ -207,12 +219,12 @@
 
 
 <footer><div class="wrap">
-  <p data-i18n="ft_1">Kenoma CellAudit — concept prototype. Results shown are from declared synthetic cells, not from any real product or chemistry.</p>
+  <p data-i18n="ft_1">Kenoma CellAudit — concept prototype. Results outside the Real cells section are from declared synthetic cells, not from any real product or chemistry.</p>
   <p data-i18n="ft_2">© 2026 Kenoma. All rights reserved. This page shows results only; the engine is not published.</p>
   <p id="ver"></p>
 </div></footer>
-<script src="i18n.js?v=20261215e"></script>
-<script src="charts.js?v=20261215e"></script>
-<script src="app.js?v=20261215e"></script>
+<script src="i18n.js?v=20261215f"></script>
+<script src="charts.js?v=20261215f"></script>
+<script src="app.js?v=20261215f"></script>
 </body>
 </html>
